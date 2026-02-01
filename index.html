@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>spamx</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffc0cb; /* light pink */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  font-size: 22px;
+}
+.card {
+  background: rgba(0,0,0,0.25);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+.highlight {
+  font-size: 26px; /* bigger question font */
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #fff;
+}
+button {
+  font-size: 20px; /* bigger buttons */
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+}
+#yes {
+  background: #2ecc71;
+  color: white;
+}
+#no {
+  background: #e74c3c;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 120px); /* initially beside Yes */
+}
+.floating {
+  position: fixed;
+  font-size: 50px; /* bigger emojis */
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 5s linear, opacity 5s linear;
+}
+.teddy {
+  font-size: 80px; /* huge teddy */
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="teddy">🧸</div>
+  <div class="highlight">Dhriti, will you be my Valentine?</div>
+  <button id="yes" onclick="sayYes()">Yes 💖</button>
+  <button id="no" onclick="moveNo()">No 😅</button>
+</div>
+
+<script>
+const emojis = ["🍕", "🎵", "🎶"];
+let noMoveCount = 0; // track how many times No has dodged
+
+function sayYes() {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background-color:#ffc0cb;
+      color:white;
+      font-family:Arial;
+      text-align:center;">
+      <h1 style='font-size:50px;'>YAYYYY 💘🎉</h1>
+      <p style='font-size:28px;'>Pizza and music everywhere!</p>
+    </div>
+  `;
+
+  // Create many floating emojis initially
+  for (let i = 0; i < 30; i++) createFloating();
+  setInterval(createFloating, 1000); // continuous effect
+}
+
+function moveNo() {
+  if (noMoveCount < 4) { // move No only 3–4 times
+    const button = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+    noMoveCount++;
+  }
+}
+
+function createFloating() {
+  const el = document.createElement("div");
+  el.className = "floating";
+  el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  const startX = Math.random() * window.innerWidth;
+  const startY = Math.random() * window.innerHeight;
+  el.style.left = startX + "px";
+  el.style.top = startY + "px";
+  document.body.appendChild(el);
+
+  // random movement
+  const deltaX = (Math.random() - 0.5) * 400;
+  const deltaY = (Math.random() - 0.5) * 400;
+
+  setTimeout(() => {
+    el.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+    el.style.opacity = 1;
+  }, 50);
+
+  setTimeout(() => el.remove(), 5000); // remove after animation
+}
+
+// make No button dodge when hovering or clicking
+const noButton = document.getElementById("no");
+noButton.addEventListener("mouseover", moveNo);
+noButton.addEventListener("mousedown", moveNo);
+</script>
+
+</body>
+</html>
